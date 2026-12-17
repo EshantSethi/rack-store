@@ -82,3 +82,54 @@ export function validateUpiId(id: string) {
   if (!UPI_PATTERN.test(id.trim())) return 'UPI ID looks like name@bank'
   return null
 }
+
+export type PayMethod = 'upi' | 'card' | 'netbanking' | 'cod'
+
+export type PaymentState = {
+  method: PayMethod | null
+  upiApp: string | null
+  upiId: string
+  card: CardFields
+  bank: string
+}
+
+export const emptyPayment: PaymentState = {
+  method: null,
+  upiApp: null,
+  upiId: '',
+  card: { number: '', expiry: '', cvv: '', name: '' },
+  bank: '',
+}
+
+export function isPaymentReady(p: PaymentState, codAllowed: boolean) {
+  switch (p.method) {
+    case 'upi':
+      return p.upiApp !== null || validateUpiId(p.upiId) === null
+    case 'card':
+      return Object.keys(validateCard(p.card)).length === 0
+    case 'netbanking':
+      return p.bank !== ''
+    case 'cod':
+      return codAllowed
+    default:
+      return false
+  }
+}
+
+export function describePayment(p: PaymentState) {
+  switch (p.method) {
+    case 'upi':
+      return p.upiApp ? `UPI · ${p.upiApp}` : `UPI · ${p.upiId.trim()}`
+    case 'card': {
+      const brand = detectBrand(p.card.number)
+      const name = brand === 'rupay' ? 'RuPay' : brand === 'visa' ? 'Visa' : 'Mastercard'
+      return `${name} card ending ${digitsOnly(p.card.number).slice(-4)}`
+    }
+    case 'netbanking':
+      return `Net banking · ${p.bank}`
+    case 'cod':
+      return 'Cash on delivery'
+    default:
+      return ''
+  }
+}

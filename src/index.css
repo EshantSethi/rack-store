@@ -165,6 +165,8 @@ a {
 }
 
 .input {
+  min-width: 0;
+  width: 100%;
   min-height: 48px;
   padding: 0 12px;
   border: 2px solid var(--ink);
@@ -186,6 +188,33 @@ a {
   color: var(--ink-soft);
   font-size: 0.85rem;
   margin: 0;
+}
+
+/* bits shared between pages */
+.muted {
+  color: var(--ink-soft);
+}
+
+.summary-box {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 16px;
+}
+
+.summary-title {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

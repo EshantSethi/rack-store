@@ -2,12 +2,6 @@
   max-width: 720px;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-}
 
 .coupons-sub {
   margin: -8px 0 20px;
