@@ -3,7 +3,7 @@
 A small online store for pre-loved streetwear, built for the Quickeee engineering assignment.
 It covers the last five screens before "order placed": **listing → bag → coupons → checkout → success**.
 
-**Live:** _link here_
+**Live:** https://rack-store1.netlify.app
 **Write-up:** [THOUGHT_PROCESS.md](./THOUGHT_PROCESS.md)
 
 ## Run it
