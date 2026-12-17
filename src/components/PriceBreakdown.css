@@ -1,0 +1,47 @@
+.breakdown {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.breakdown dt {
+  color: var(--ink-soft);
+}
+
+.breakdown dd {
+  margin: 0;
+  text-align: right;
+}
+
+.breakdown .good {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.breakdown .muted {
+  color: var(--ink-soft);
+}
+
+.breakdown-total {
+  border-top: 2px dashed var(--ink);
+  padding-top: 12px;
+  margin-top: 4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.breakdown-total dt {
+  color: var(--ink);
+}
+
+.breakdown.is-compact {
+  font-size: 0.9rem;
+  gap: 6px;
+}
