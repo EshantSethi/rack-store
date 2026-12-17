@@ -1,0 +1,136 @@
+.sheet {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 0;
+  width: min(440px, calc(100% - 32px));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgba(20, 20, 20, 0.55);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.2s ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* bottom sheet on phones */
+@media (max-width: 600px) {
+  .sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    box-shadow: none;
+    padding-bottom: var(--footer-h);
+  }
+}
+
+.sheet-inner {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sheet-head {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.sheet-thumb {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.sheet-brand {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sheet-title {
+  margin: 2px 0;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.sheet-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sheet-close {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 1rem;
+}
+
+.variant-set {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.variant-set legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variant-chip {
+  position: relative;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  font-family: var(--mono);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.variant-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.variant-chip.is-picked {
+  background: var(--ink);
+  color: var(--acid);
+}
+
+.variant-chip:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--acid);
+}

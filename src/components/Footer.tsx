@@ -1,0 +1,9 @@
+import './Footer.css'
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      Made with <span aria-label="love">❤️</span> by Eshant Sethi
+    </footer>
+  )
+}

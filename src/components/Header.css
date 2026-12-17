@@ -1,0 +1,83 @@
+.header {
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logo-word {
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  background: var(--acid);
+  border: 2px solid var(--ink);
+  padding: 0 8px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.logo-sub {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .logo-sub {
+    display: none;
+  }
+}
+
+.bag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 700;
+  background: #fff;
+}
+
+.bag-count {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+}
+
+.bag-count.has-items {
+  background: var(--ink);
+  color: var(--acid);
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
