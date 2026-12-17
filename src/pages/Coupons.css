@@ -1,0 +1,196 @@
+.coupons-page {
+  max-width: 720px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.coupons-sub {
+  margin: -8px 0 20px;
+  color: var(--ink-soft);
+}
+
+.coupons-empty {
+  background: #fff3cd;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.code-form {
+  margin-bottom: 28px;
+}
+
+.code-row {
+  display: flex;
+  gap: 8px;
+}
+
+.code-row .input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.coupons-h {
+  font-size: 1.3rem;
+  margin: 24px 0 12px;
+}
+
+.coupons-h .mono {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.coupon-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ticket look: dashed tear line + two notches */
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.ticket-main {
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.ticket-side {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-left: 2px dashed var(--ink);
+  position: relative;
+}
+
+.ticket-side::before,
+.ticket-side::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+.ticket-side::before {
+  top: -12px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.ticket-side::after {
+  bottom: -12px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.ticket.is-best {
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.best-tag {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background: var(--ink);
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.ticket-code {
+  display: inline-block;
+  margin: 0 0 6px;
+  font-weight: 700;
+  border: 2px dashed var(--ink);
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}
+
+.ticket-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.ticket-desc {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.ticket-save {
+  margin: 8px 0 0;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ticket-reason {
+  margin: 8px 0 0;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ticket.is-disabled .ticket-title,
+.ticket.is-disabled .ticket-desc,
+.ticket.is-disabled .ticket-code {
+  opacity: 0.6;
+}
+
+.ticket-terms {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.ticket-terms summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ticket-terms ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+}
+
+.applied-label {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--green);
+}
+
+@media (max-width: 480px) {
+  .ticket-side {
+    padding: 12px;
+  }
+  .ticket-side .btn {
+    padding: 0 14px;
+  }
+}
+
+.code-row .input::placeholder {
+  text-transform: none;
+}
