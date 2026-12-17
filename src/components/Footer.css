@@ -14,3 +14,13 @@
   font-size: 0.8rem;
   z-index: 30;
 }
+
+/* on phones keep the text clear of the host badge in the bottom-right corner */
+@media (max-width: 600px) {
+  .footer {
+    justify-content: flex-start;
+    padding-left: 14px;
+    font-family: var(--display);
+    font-size: 0.8rem;
+  }
+}
