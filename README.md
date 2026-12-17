@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# RACK — secondhand & deadstock
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small online store for pre-loved streetwear, built for the Quickeee engineering assignment.
+It covers the last five screens before "order placed": **listing → bag → coupons → checkout → success**.
 
-Currently, two official plugins are available:
+**Live:** _link here_
+**Write-up:** [THOUGHT_PROCESS.md](./THOUGHT_PROCESS.md)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # pricing + payment rules
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Node 20+.
+
+## Stack
+
+- **React + TypeScript + Vite.** Fast to set up, with no server needed since the backend is mocked.
+- **React Router** for the five routes.
+- **useReducer + Context** for the bag, saved to `localStorage`. The state is small (lines + one coupon code), so a state library felt like overkill.
+- **Plain CSS** with a few CSS variables. One stylesheet per component or page.
+- **Vitest** for the money rules.
+
+No UI kit. Fonts are Bricolage Grotesque and JetBrains Mono. Product photos are from Unsplash.
+
+## Folder map
+
+```
+src/
+  data/        products, coupons, banks, addresses (all mock)
+  lib/
+    pricing.ts   totals, delivery fee, coupon rules  (+ tests)
+    payment.ts   card brand, Luhn, expiry, UPI checks (+ tests)
+    format.ts    ₹ formatting (en-IN) and dates
+  state/
+    bagReducer.ts  bag actions (add, qty, remove, change size, coupon)
+    BagContext.tsx provider, localStorage, derived totals
+    order.ts       last placed order
+  components/  Header, Footer, ProductCard, VariantSheet, QtyStepper, PriceBreakdown, checkout/*
+  pages/       Listing, Bag, Coupons, Checkout, Success
+```
+
+All totals come from one function (`calculateTotals` in `lib/pricing.ts`), so the bag, checkout and receipt always show the same numbers.
+
+## Things to try
+
+- Card `4111 1111 1111 1111` (Visa), `5500 0000 0000 0004` (Mastercard), any future MM/YY, any 3-digit CVV.
+- UPI ID `fail@upi` makes the payment fail, so you can see the retry.
+- Coupon `DIWALI25` is expired. `FLAT200` needs a ₹1,499 bag.
+- Add a coupon, then lower quantities until the bag drops under its minimum. The coupon comes off with a note.
+- Put a bag above ₹5,000 and cash on delivery is disabled.
