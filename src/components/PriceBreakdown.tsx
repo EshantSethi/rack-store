@@ -6,9 +6,10 @@ type Props = {
   totals: Totals
   couponCode?: string | null
   compact?: boolean
+  totalLabel?: string
 }
 
-export default function PriceBreakdown({ totals, couponCode, compact }: Props) {
+export default function PriceBreakdown({ totals, couponCode, compact, totalLabel = 'Amount payable' }: Props) {
   return (
     <dl className={`breakdown ${compact ? 'is-compact' : ''}`}>
       <div>
@@ -38,7 +39,7 @@ export default function PriceBreakdown({ totals, couponCode, compact }: Props) {
         </dd>
       </div>
       <div className="breakdown-total">
-        <dt>Amount payable</dt>
+        <dt>{totalLabel}</dt>
         <dd className="mono">{formatINR(totals.payable)}</dd>
       </div>
     </dl>
